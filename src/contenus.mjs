@@ -615,7 +615,7 @@ ${heroPlein({ fil: "Terrasses", h1: ['<span class="pc-nowrap">Terrasse composite
 
 <section id="galerie" class="bloc galerie-comp">
   <div class="conteneur">
-    ${galerie("terrasse-composite", { titre: "Nos terrasses composite en situation", legende: "Illustrations", ordre: ["composite-gris-piscine", "composite-pleine-masse-mentha-nigra-pergola", "composite-brun-passerelle-bassin", "composite-pleine-masse-anise-jardin", "composite-pleine-masse-malui-gris-jardin", "composite-gris-piscine-jardin", "composite-pleine-masse-varia-maison", "composite-pleine-masse-varia-toit-terrasse", "composite-pleine-masse-malui-gris-garde-corps-verre", "composite-brun-cour-table", "composite-pleine-masse-anise-balcon", "composite-pleine-masse-mentha-nigra-balcon", "composite-brun-deck-bassin", "composite-brun-transats"] })}
+    ${galerie("terrasse-composite", { titre: "Nos terrasses composite en situation", legende: "Illustrations", limite: 8, ordre: ["composite-gris-piscine", "composite-pleine-masse-mentha-nigra-pergola", "composite-brun-passerelle-bassin", "composite-pleine-masse-anise-jardin", "composite-pleine-masse-malui-gris-jardin", "composite-gris-piscine-jardin", "composite-pleine-masse-varia-maison", "composite-pleine-masse-varia-toit-terrasse", "composite-pleine-masse-malui-gris-garde-corps-verre", "composite-brun-cour-table", "composite-pleine-masse-anise-balcon", "composite-pleine-masse-mentha-nigra-balcon", "composite-brun-deck-bassin", "composite-brun-transats"] })}
   </div>
 </section>
 

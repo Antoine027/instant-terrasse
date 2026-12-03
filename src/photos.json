@@ -2618,7 +2618,8 @@
    1400,
    1600
   ],
-  "ratio": 1.7827
+  "ratio": 1.7827,
+  "essence": "Composite gris"
  },
  {
   "cle": "accueil-terrasse-soiree",
@@ -3183,7 +3184,8 @@
    1400,
    1600
   ],
-  "ratio": 1.5537
+  "ratio": 1.5537,
+  "essence": "Composite brun"
  },
  {
   "cle": "composite-gris-piscine-jardin",
@@ -3199,7 +3201,8 @@
    1400,
    1600
   ],
-  "ratio": 1.7827
+  "ratio": 1.7827,
+  "essence": "Composite gris"
  },
  {
   "cle": "composite-brun-passerelle-bassin",
@@ -3215,7 +3218,8 @@
    1400,
    1600
   ],
-  "ratio": 2.0592
+  "ratio": 2.0592,
+  "essence": "Composite brun"
  },
  {
   "cle": "teinte-composite-gris-t",
@@ -4299,7 +4303,8 @@
    1600,
    1837
   ],
-  "ratio": 1.3312
+  "ratio": 1.3312,
+  "essence": "Composite brun"
  },
  {
   "cle": "composite-brun-deck-bassin",
@@ -4316,7 +4321,8 @@
    1600,
    1718
   ],
-  "ratio": 1.3115
+  "ratio": 1.3115,
+  "essence": "Composite brun"
  },
  {
   "cle": "teinte-carrelage-pierre-01",
@@ -4722,7 +4728,8 @@
    1000
   ],
   "ratio": 0.6667,
-  "ia": true
+  "ia": true,
+  "essence": "Anise"
  },
  {
   "cle": "composite-pleine-masse-malui-gris-jardin",
@@ -4737,7 +4744,8 @@
    1000
   ],
   "ratio": 0.8058,
-  "ia": true
+  "ia": true,
+  "essence": "Malui Gris"
  },
  {
   "cle": "composite-pleine-masse-malui-gris-garde-corps-verre",
@@ -4752,7 +4760,8 @@
    1000
   ],
   "ratio": 0.8058,
-  "ia": true
+  "ia": true,
+  "essence": "Malui Gris"
  },
  {
   "cle": "composite-pleine-masse-mentha-nigra-pergola",
@@ -4767,7 +4776,8 @@
    1000
   ],
   "ratio": 1.25,
-  "ia": true
+  "ia": true,
+  "essence": "Mentha Nigra"
  },
  {
   "cle": "composite-pleine-masse-mentha-nigra-balcon",
@@ -4782,7 +4792,8 @@
    1000
   ],
   "ratio": 0.6667,
-  "ia": true
+  "ia": true,
+  "essence": "Mentha Nigra"
  },
  {
   "cle": "composite-pleine-masse-varia-toit-terrasse",
@@ -4797,7 +4808,8 @@
    1000
   ],
   "ratio": 0.6667,
-  "ia": true
+  "ia": true,
+  "essence": "Varia Brun foncé"
  },
  {
   "cle": "composite-pleine-masse-varia-maison",
@@ -4812,7 +4824,8 @@
    1000
   ],
   "ratio": 0.6667,
-  "ia": true
+  "ia": true,
+  "essence": "Varia Brun foncé"
  },
  {
   "cle": "composite-pleine-masse-anise-jardin",
@@ -4827,6 +4840,7 @@
    1000
   ],
   "ratio": 0.6667,
-  "ia": true
+  "ia": true,
+  "essence": "Anise"
  }
 ]

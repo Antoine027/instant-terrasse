@@ -4708,5 +4708,125 @@
    1944
   ],
   "ratio": 2.403
+ },
+ {
+  "cle": "composite-pleine-masse-anise-balcon",
+  "dossier": "composite",
+  "categorie": "terrasse-composite",
+  "alt": "Image de synthèse : terrasse en composite pleine masse, teinte Anise, balcon en ville, table et chaises pliantes, plantes en pots",
+  "credit": "Grad, image de synthèse (visuel fabricant)",
+  "largeurs": [
+   400,
+   600,
+   800,
+   1000
+  ],
+  "ratio": 0.6667,
+  "ia": true
+ },
+ {
+  "cle": "composite-pleine-masse-malui-gris-jardin",
+  "dossier": "composite",
+  "categorie": "terrasse-composite",
+  "alt": "Image de synthèse : terrasse en composite pleine masse, teinte Malui Gris, terrasse de jardin avec canapé d'angle gris",
+  "credit": "Grad, image de synthèse (visuel fabricant)",
+  "largeurs": [
+   400,
+   600,
+   800,
+   1000
+  ],
+  "ratio": 0.8058,
+  "ia": true
+ },
+ {
+  "cle": "composite-pleine-masse-malui-gris-garde-corps-verre",
+  "dossier": "composite",
+  "categorie": "terrasse-composite",
+  "alt": "Image de synthèse : terrasse en composite pleine masse, teinte Malui Gris, terrasse d'appartement avec garde-corps en verre et canapé",
+  "credit": "Grad, image de synthèse (visuel fabricant)",
+  "largeurs": [
+   400,
+   600,
+   800,
+   1000
+  ],
+  "ratio": 0.8058,
+  "ia": true
+ },
+ {
+  "cle": "composite-pleine-masse-mentha-nigra-pergola",
+  "dossier": "composite",
+  "categorie": "terrasse-composite",
+  "alt": "Image de synthèse : terrasse en composite pleine masse, teinte Mentha Nigra, salon d'angle sous une treille de vigne",
+  "credit": "Grad, image de synthèse (visuel fabricant)",
+  "largeurs": [
+   400,
+   600,
+   800,
+   1000
+  ],
+  "ratio": 1.25,
+  "ia": true
+ },
+ {
+  "cle": "composite-pleine-masse-mentha-nigra-balcon",
+  "dossier": "composite",
+  "categorie": "terrasse-composite",
+  "alt": "Image de synthèse : terrasse en composite pleine masse, teinte Mentha Nigra, grande terrasse surélevée avec garde-corps en verre",
+  "credit": "Grad, image de synthèse (visuel fabricant)",
+  "largeurs": [
+   400,
+   600,
+   800,
+   1000
+  ],
+  "ratio": 0.6667,
+  "ia": true
+ },
+ {
+  "cle": "composite-pleine-masse-varia-toit-terrasse",
+  "dossier": "composite",
+  "categorie": "terrasse-composite",
+  "alt": "Image de synthèse : terrasse en composite pleine masse, teinte Varia Brun foncé, toit-terrasse en ville à la tombée du jour",
+  "credit": "Grad, image de synthèse (visuel fabricant)",
+  "largeurs": [
+   400,
+   600,
+   800,
+   1000
+  ],
+  "ratio": 0.6667,
+  "ia": true
+ },
+ {
+  "cle": "composite-pleine-masse-varia-maison",
+  "dossier": "composite",
+  "categorie": "terrasse-composite",
+  "alt": "Image de synthèse : terrasse en composite pleine masse, teinte Varia Brun foncé, terrasse devant une maison contemporaine blanche",
+  "credit": "Grad, image de synthèse (visuel fabricant)",
+  "largeurs": [
+   400,
+   600,
+   800,
+   1000
+  ],
+  "ratio": 0.6667,
+  "ia": true
+ },
+ {
+  "cle": "composite-pleine-masse-anise-jardin",
+  "dossier": "composite",
+  "categorie": "terrasse-composite",
+  "alt": "Image de synthèse : terrasse en composite pleine masse, teinte Anise, terrasse de jardin fleuri avec salon d'angle",
+  "credit": "Grad, image de synthèse (visuel fabricant)",
+  "largeurs": [
+   400,
+   600,
+   800,
+   1000
+  ],
+  "ratio": 0.6667,
+  "ia": true
  }
 ]

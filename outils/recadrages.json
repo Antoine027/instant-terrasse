@@ -93,7 +93,7 @@
  },
  "terrasse-kebony-maison": {
   "dossier": "bois",
-  "position": "60% 60%"
+  "position": "50% 50%"
  },
  "terrasse-thermopin-salon-jardin": {
   "dossier": "bois",
@@ -118,6 +118,14 @@
  "gc-maison-terrasse-vue": {
   "dossier": "garde-corps",
   "position": "50% 55%"
+ },
+ "terrasse-kebony-jardin": {
+  "dossier": "bois",
+  "position": "50% 50%"
+ },
+ "terrasse-kebony-facade-brique": {
+  "dossier": "bois",
+  "position": "50% 50%"
  },
  "terrasse-thermopin-table": {
   "dossier": "bois",

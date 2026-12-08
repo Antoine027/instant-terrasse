@@ -119,6 +119,10 @@
   "dossier": "garde-corps",
   "position": "50% 55%"
  },
+ "terrasse-accoya-gris-maison": {
+  "dossier": "bois",
+  "position": "50% 50%"
+ },
  "terrasse-thermofrene-marches": {
   "dossier": "bois",
   "position": "50% 50%"

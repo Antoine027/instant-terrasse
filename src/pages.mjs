@@ -460,8 +460,10 @@ const confidentialite = pageTexte("Confidentialité et cookies", `
   <p>Vos données sont conservées le temps de traiter votre demande puis, sans suite de votre part, trois ans au plus après notre dernier échange. Si vous devenez client, elles sont conservées le temps de la relation commerciale et des obligations légales.</p>
   <h2>Vos droits</h2>
   <p>Vous pouvez demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur utilisation, en nous écrivant à l'adresse du siège ou par téléphone au <a href="tel:${SITE.telLien}">${SITE.tel}</a>. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
-  <h2>Cookies</h2>
-  <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience. Aucun bandeau de consentement n'est donc nécessaire. Les liens vers Google Maps ou WhatsApp vous conduisent sur des sites tiers, soumis à leurs propres règles.</p>`);
+  <h2>Cookies et mesure d'audience</h2>
+  <p>Ce site ne dépose aucun cookie et n'utilise aucun pixel publicitaire.</p>
+  <p>Pour savoir quelles pages sont consultées et vérifier la rapidité du site, nous utilisons Vercel Web Analytics et Vercel Speed Insights. Ces outils fonctionnent sans cookie et sans rien enregistrer sur votre appareil. Ils produisent uniquement des statistiques agrégées (pages vues, provenance, type d'appareil, pays, temps de chargement) et ne permettent pas de vous identifier : l'adresse IP n'est pas conservée et l'identifiant technique de visite est renouvelé chaque jour. Ces mesures servent uniquement à améliorer le site (intérêt légitime, article 6.1.f du RGPD). Aucun bandeau de consentement n'est donc nécessaire.</p>
+  <p>Les liens vers Google Maps ou WhatsApp vous conduisent sur des sites tiers, soumis à leurs propres règles.</p>`);
 
 // Toutes les pages produits / projets / annexes, générées depuis le plan.
 const pagesPlan = [

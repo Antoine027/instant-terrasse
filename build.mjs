@@ -182,6 +182,14 @@ const preloadLcp = (corps = "") => {
 // (contenu trop mince pour Google ; elles rejoignent le sitemap dès qu'elles sont rédigées).
 const horsSitemap = (p) => p.horsPlan || p.statut === "preparation";
 
+// Mesure d'audience Vercel (sans cookie), comme sur Horizon Fenêtre (09/12/2026) : Web Analytics + Speed Insights,
+// événements « Demande de devis » (page /merci/) et « Appel téléphone » (clic sur un lien tel:). Pas sur la 404 ni sur /erreur-envoi/.
+const SCRIPT_ANALYTICS = "/_vercel/insights/script.js";
+const SCRIPT_SPEED = "/_vercel/speed-insights/script.js";
+const MESURE = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a){va('event',{name:'Appel téléphone'});va('pageview',{route:'/suivi/appel-telephone/',path:'/suivi/appel-telephone/'});}});</script><script defer src="${SCRIPT_ANALYTICS}"></script><script defer src="${SCRIPT_SPEED}"></script>`;
+const SUIVI_DEVIS = `<script>window.va&&va('event',{name:'Demande de devis'});</script>`;
+const avecMesure = (p) => !["/404/", "/erreur-envoi/"].includes(p.chemin);
+
 // ---------- Gabarit ----------
 const gabarit = (p) => `<!doctype html>
 <html lang="fr">
@@ -229,6 +237,7 @@ if(matchMedia('(max-width:700px)').matches)document.querySelectorAll('.pt-materi
 if(matchMedia('(max-width:700px)').matches)document.querySelectorAll('.pied-groupe').forEach(d=>d.open=false);
 const b=document.querySelector('.burger');b&&b.addEventListener('toggle',()=>document.body.classList.toggle('menu-ouvert',b.open));
 </script>
+${avecMesure(p) ? MESURE : ""}${p.chemin === "/merci/" ? SUIVI_DEVIS : ""}
 </body>
 </html>`;
 

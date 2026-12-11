@@ -119,6 +119,10 @@
   "dossier": "garde-corps",
   "position": "50% 55%"
  },
+ "bardage-thermo-epicea-pignon": {
+  "dossier": "bardage",
+  "position": "50% 50%"
+ },
  "terrasse-accoya-gris-maison": {
   "dossier": "bois",
   "position": "50% 50%"

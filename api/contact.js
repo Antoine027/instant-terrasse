@@ -40,8 +40,16 @@ export default async function handler(req, res) {
   const cle = process.env.BREVO_API_KEY, vers = process.env.CONTACT_TO, de = process.env.CONTACT_FROM;
   if (!cle || !vers || !de) { console.error("contact: variables Brevo manquantes"); return aller(res, "/erreur-envoi/"); }
 
+  // Page d'où la demande a été envoyée (en-tête Referer, envoyé par le navigateur pour une page du même site).
+  // Rien ne change côté visiteur : l'information n'apparaît que dans l'e-mail reçu.
+  let page = "";
+  try {
+    const u = new URL(String(req.headers.referer || ""));
+    if (/(^|\.)instantterrasse\.com$/.test(u.hostname)) page = propre(decodeURIComponent(u.pathname), 200);
+  } catch {}
+
   const lignes = [["Nom", d.nom], ["Téléphone", d.telephone], ["E-mail", d.email || "(non renseigné)"], ["Code postal", d.codepostal],
-    ["Projet", d.projet], ["Souhait", d.souhait], ["Message", d.message || "(aucun)"]];
+    ["Projet", d.projet], ["Souhait", d.souhait], ...(page ? [["Page", page]] : []), ["Message", d.message || "(aucun)"]];
   try {
     const r = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",

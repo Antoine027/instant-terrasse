@@ -6,7 +6,7 @@ carte: Orientation de la terrasse : ce que ça change
 resume: Soleil, chaleur, humidité : bien lire l'exposition avant de choisir.
 chapo: « Elle est plein sud, c'est parfait. » Pas toujours : une terrasse plein sud peut devenir inutilisable en juillet, et une terrasse au nord peut être très agréable si on la pense comme telle. L'orientation ne se choisit pas toujours, mais elle se lit. Voici ce qu'elle change, et ce que je regarde chez vous avant de proposer un revêtement ou une protection.
 photo: terrasse-thermopin-salon-jardin
-position: 50% 50%
+position: 45% 60%
 date: 2026-12-18
 bouton2: /nos-terrasses/|Choisir son revêtement
 faqtitre: Vos questions sur l'orientation d'une terrasse

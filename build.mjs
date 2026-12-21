@@ -136,7 +136,7 @@ const pied = (corps = "") => {
       ["Instant Terrasse", AUTRES],
     ].map(([nom, pages]) => `<details class="pied-groupe" open><summary class="pied-titre">${nom}</summary><ul>${pages.filter(visible).map(([c, t, , court]) => `<li><a href="${c}">${court ?? t}</a></li>`).join("")}</ul></details>`).join("")}
   </div>
-  <p class="conteneur mentions">© ${new Date().getFullYear()} Instant Terrasse — une marque d'ESCOM HABITAT · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité et cookies</a>${credits.length ? ` · Crédits photo : ${credits.join(", ")}` : ""}</p>
+  <p class="conteneur mentions">© ${new Date().getFullYear()} Instant Terrasse — une marque d'ESCOM HABITAT · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité et cookies</a> · <button type="button" class="lien-cookies" data-cookies="gerer">Gérer les cookies</button>${credits.length ? ` · Crédits photo : ${credits.join(", ")}` : ""}</p>
 </footer>`;
 };
 
@@ -190,6 +190,25 @@ const MESURE = `<script>window.va=window.va||function(){(window.vaq=window.vaq||
 const SUIVI_DEVIS = `<script>window.va&&va('event',{name:'Demande de devis'});</script>`;
 const avecMesure = (p) => !["/404/", "/erreur-envoi/"].includes(p.chemin);
 
+// Google Ads (21/12/2026) : mesure des demandes venues des annonces. Rien n'est chargé depuis Google avant un clic sur « Accepter »
+// (CNIL : consentement préalable, refuser aussi simple qu'accepter). Choix gardé 6 mois sur l'appareil, modifiable par « Gérer les cookies ».
+// Mesure seulement : personnalisation publicitaire refusée d'office (pas de reciblage).
+const ADS = { id: "AW-18226207337", formulaire: "19DmCM6WkfMcEOm09_JD", telephone: "r0YnCNGWkfMcEOm09_JD", whatsapp: "4D9lCNSWkfMcEOm09_JD" };
+const BANDEAU = `<section class="cookies" id="cookies" aria-label="Choix des cookies" hidden><p>Avec votre accord, un cookie Google nous indique si une demande vient de nos annonces. Pas de publicité personnalisée. <a href="/confidentialite/#cookies-choix">En savoir plus</a></p><div class="cookies-choix"><button type="button" class="cookies-btn" data-cookies="non">Refuser</button><button type="button" class="cookies-btn" data-cookies="oui">Accepter</button></div></section>`;
+const scriptAds = (p) => `<script>(function(){var CLE='it-cookies',B=document.getElementById('cookies'),ID='${ADS.id}',charge=false;
+function lire(){try{var c=JSON.parse(localStorage.getItem(CLE));return c&&Date.now()-c.t<15552e6?c.v:null}catch(e){return null}}
+function ecrire(v){try{localStorage.setItem(CLE,JSON.stringify({v:v,t:Date.now()}))}catch(e){}}
+function conv(l){window.gtag&&gtag('event','conversion',{send_to:ID+'/'+l,transport_type:'beacon'})}
+function lancer(){if(charge)return;charge=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',analytics_storage:'denied'});gtag('js',new Date());gtag('config',ID,{allow_ad_personalization_signals:false});
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);${p.chemin === "/merci/" ? `conv('${ADS.formulaire}');` : ""}}
+function effacer(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_gcl')===0)['',';domain='+location.hostname,';domain=.'+location.hostname].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d})});try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('_gcl')===0)localStorage.removeItem(k)})}catch(e){}}
+var choix=lire();if(choix==='oui')lancer();else if(!choix)B.hidden=false;
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cookies],a[href^="tel:"],a[href^="https://wa.me/"]');if(!t)return;var v=t.getAttribute('data-cookies');
+if(v==='gerer'){B.hidden=false;B.querySelector('button').focus();return}
+if(v){ecrire(v);B.hidden=true;if(v==='oui')lancer();else{effacer();if(charge)location.reload()}return}
+if(charge)conv(t.href.indexOf('tel:')===0?'${ADS.telephone}':'${ADS.whatsapp}')})})();</script>`;
+
 // ---------- Gabarit ----------
 const gabarit = (p) => `<!doctype html>
 <html lang="fr">
@@ -237,7 +256,7 @@ if(matchMedia('(max-width:700px)').matches)document.querySelectorAll('.pt-materi
 if(matchMedia('(max-width:700px)').matches)document.querySelectorAll('.pied-groupe').forEach(d=>d.open=false);
 const b=document.querySelector('.burger');b&&b.addEventListener('toggle',()=>document.body.classList.toggle('menu-ouvert',b.open));
 </script>
-${avecMesure(p) ? MESURE : ""}${p.chemin === "/merci/" ? SUIVI_DEVIS : ""}
+${BANDEAU}${scriptAds(p)}${avecMesure(p) ? MESURE : ""}${p.chemin === "/merci/" ? SUIVI_DEVIS : ""}
 </body>
 </html>`;
 

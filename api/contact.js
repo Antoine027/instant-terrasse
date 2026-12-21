@@ -48,8 +48,11 @@ export default async function handler(req, res) {
     if (/(^|\.)instantterrasse\.com$/.test(u.hostname)) page = propre(decodeURIComponent(u.pathname), 200);
   } catch {}
 
+  // Visite venue d'une annonce Google (champ ajouté par le script du site, seulement après accord cookies). Une seule valeur admise.
+  const origine = propre(corps.origine, 20) === "Google Ads" ? "Google Ads" : "";
+
   const lignes = [["Nom", d.nom], ["Téléphone", d.telephone], ["E-mail", d.email || "(non renseigné)"], ["Code postal", d.codepostal],
-    ["Projet", d.projet], ["Souhait", d.souhait], ...(page ? [["Page", page]] : []), ["Message", d.message || "(aucun)"]];
+    ["Projet", d.projet], ["Souhait", d.souhait], ...(page ? [["Page", page]] : []), ...(origine ? [["Origine", origine]] : []), ["Message", d.message || "(aucun)"]];
   try {
     const r = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",

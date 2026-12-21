@@ -199,11 +199,13 @@ const scriptAds = (p) => `<script>(function(){var CLE='it-cookies',B=document.ge
 function lire(){try{var c=JSON.parse(localStorage.getItem(CLE));return c&&Date.now()-c.t<15552e6?c.v:null}catch(e){return null}}
 function ecrire(v){try{localStorage.setItem(CLE,JSON.stringify({v:v,t:Date.now()}))}catch(e){}}
 function conv(l){window.gtag&&gtag('event','conversion',{send_to:ID+'/'+l,transport_type:'beacon'})}
-function lancer(){if(charge)return;charge=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+function origine(){try{if(/[?&](gclid|gbraid|wbraid)=/.test(location.search))sessionStorage.setItem('it-origine','Google Ads');return sessionStorage.getItem('it-origine')||''}catch(e){return ''}}
+function lancer(){if(charge)return;charge=true;origine();window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
 gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',analytics_storage:'denied'});gtag('js',new Date());gtag('config',ID,{allow_ad_personalization_signals:false});
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);${p.chemin === "/merci/" ? `conv('${ADS.formulaire}');` : ""}}
-function effacer(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_gcl')===0)['',';domain='+location.hostname,';domain=.'+location.hostname].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d})});try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('_gcl')===0)localStorage.removeItem(k)})}catch(e){}}
+function effacer(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_gcl')===0)['',';domain='+location.hostname,';domain=.'+location.hostname].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d})});try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('_gcl')===0)localStorage.removeItem(k)});sessionStorage.removeItem('it-origine')}catch(e){}}
 var choix=lire();if(choix==='oui')lancer();else if(!choix)B.hidden=false;
+document.addEventListener('submit',function(e){var f=e.target,o=charge&&origine();if(!o||f.getAttribute('action')!=='/api/contact'||f.querySelector('[name="origine"]'))return;var i=document.createElement('input');i.type='hidden';i.name='origine';i.value=o;f.appendChild(i)});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cookies],a[href^="tel:"],a[href^="https://wa.me/"]');if(!t)return;var v=t.getAttribute('data-cookies');
 if(v==='gerer'){B.hidden=false;B.querySelector('button').focus();return}
 if(v){ecrire(v);B.hidden=true;if(v==='oui')lancer();else{effacer();if(charge)location.reload()}return}

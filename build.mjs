@@ -192,20 +192,31 @@ const avecMesure = (p) => !["/404/", "/erreur-envoi/"].includes(p.chemin);
 
 // Google Ads (21/12/2026) : mesure des demandes venues des annonces. Rien n'est chargé depuis Google avant un clic sur « Accepter »
 // (CNIL : consentement préalable, refuser aussi simple qu'accepter). Choix gardé 6 mois sur l'appareil, modifiable par « Gérer les cookies ».
+// Origine et page d'arrivée (21/12/2026) : notées dans sessionStorage après accord, jointes au formulaire. Clé « it-cookies-2 » : le texte du
+// bandeau ayant changé, l'accord est redemandé. La fiche Google se reconnaît à son lien ?utm_source=fiche-google.
 // Mesure seulement : personnalisation publicitaire refusée d'office (pas de reciblage).
 const ADS = { id: "AW-18226207337", formulaire: "19DmCM6WkfMcEOm09_JD", telephone: "r0YnCNGWkfMcEOm09_JD", whatsapp: "4D9lCNSWkfMcEOm09_JD" };
-const BANDEAU = `<section class="cookies" id="cookies" aria-label="Choix des cookies" hidden><p>Avec votre accord, un cookie Google nous indique si une demande vient de nos annonces. Pas de publicité personnalisée. <a href="/confidentialite/#cookies-choix">En savoir plus</a></p><div class="cookies-choix"><button type="button" class="cookies-btn" data-cookies="non">Refuser</button><button type="button" class="cookies-btn" data-cookies="oui">Accepter</button></div></section>`;
-const scriptAds = (p) => `<script>(function(){var CLE='it-cookies',B=document.getElementById('cookies'),ID='${ADS.id}',charge=false;
+const BANDEAU = `<section class="cookies" id="cookies" aria-label="Choix des cookies" hidden><p>Avec votre accord, nous mesurons d'où viennent les demandes (annonce, recherche, autre site), notamment avec un cookie Google. Pas de publicité personnalisée. <a href="/confidentialite/#cookies-choix">En savoir plus</a></p><div class="cookies-choix"><button type="button" class="cookies-btn" data-cookies="non">Refuser</button><button type="button" class="cookies-btn" data-cookies="oui">Accepter</button></div></section>`;
+const scriptAds = (p) => `<script>(function(){var CLE='it-cookies-2',B=document.getElementById('cookies'),ID='${ADS.id}',charge=false;
 function lire(){try{var c=JSON.parse(localStorage.getItem(CLE));return c&&Date.now()-c.t<15552e6?c.v:null}catch(e){return null}}
 function ecrire(v){try{localStorage.setItem(CLE,JSON.stringify({v:v,t:Date.now()}))}catch(e){}}
 function conv(l){window.gtag&&gtag('event','conversion',{send_to:ID+'/'+l,transport_type:'beacon'})}
-function origine(){try{if(/[?&](gclid|gbraid|wbraid)=/.test(location.search))sessionStorage.setItem('it-origine','Google Ads');return sessionStorage.getItem('it-origine')||''}catch(e){return ''}}
+function origine(){var s={};try{s=JSON.parse(sessionStorage.getItem('it-origine'))||{}}catch(e){}
+try{var q=new URLSearchParams(location.search),u=(q.get('utm_source')||'').toLowerCase(),r=document.referrer,h=r?new URL(r).hostname:'',o='';
+if(/[?&](gclid|gbraid|wbraid|gad_source|gad_campaignid)=/.test(location.search))o='Google Ads';
+else if(h===location.hostname||/(^|\\.)instantterrasse\\.com$/.test(h))return s;
+else if(u==='fiche-google'||/^maps\\.google\\./.test(h))o='Fiche Google / Maps';
+else if(/(^|\\.)(chatgpt\\.com|openai\\.com|perplexity\\.ai|claude\\.ai|mistral\\.ai|copilot\\.microsoft\\.com|gemini\\.google\\.com)$/.test(h)||/^(chatgpt|openai|perplexity)/.test(u))o='ChatGPT / IA';
+else if(/(^|\\.)(facebook|instagram|linkedin|pinterest|tiktok|youtube)\\.[a-z.]+$|^(t\\.co|x\\.com|lnkd\\.in)$/.test(h))o='Réseaux sociaux';
+else if(/^(www\\.)?google\\.[a-z.]+$|^com\\.google\\.android\\.googlequicksearchbox$/.test(h))o='Google naturel';
+if(s.p&&(!o||s.o==='Google Ads'))return s;
+s={o:o,p:location.pathname};sessionStorage.setItem('it-origine',JSON.stringify(s))}catch(e){}return s}
 function lancer(){if(charge)return;charge=true;origine();window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
 gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',analytics_storage:'denied'});gtag('js',new Date());gtag('config',ID,{allow_ad_personalization_signals:false});
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);${p.chemin === "/merci/" ? `conv('${ADS.formulaire}');` : ""}}
 function effacer(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_gcl')===0)['',';domain='+location.hostname,';domain=.'+location.hostname].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d})});try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('_gcl')===0)localStorage.removeItem(k)});sessionStorage.removeItem('it-origine')}catch(e){}}
 var choix=lire();if(choix==='oui')lancer();else if(!choix)B.hidden=false;
-document.addEventListener('submit',function(e){var f=e.target,o=charge&&origine();if(!o||f.getAttribute('action')!=='/api/contact'||f.querySelector('[name="origine"]'))return;var i=document.createElement('input');i.type='hidden';i.name='origine';i.value=o;f.appendChild(i)});
+document.addEventListener('submit',function(e){var f=e.target;if(!charge||f.getAttribute('action')!=='/api/contact')return;var s=origine();[['origine',s.o],['arrivee',s.p]].forEach(function(c){if(!c[1]||f.querySelector('[name="'+c[0]+'"]'))return;var i=document.createElement('input');i.type='hidden';i.name=c[0];i.value=c[1];f.appendChild(i)})});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cookies],a[href^="tel:"],a[href^="https://wa.me/"]');if(!t)return;var v=t.getAttribute('data-cookies');
 if(v==='gerer'){B.hidden=false;B.querySelector('button').focus();return}
 if(v){ecrire(v);B.hidden=true;if(v==='oui')lancer();else{effacer();if(charge)location.reload()}return}

@@ -35,7 +35,7 @@ Remplaçant du site WordPress/Elementor instantterrasse.com. Générateur Node s
 
 ## Google Ads (21/12/2026, demande d'Antoine)
 - Balise AW-18226207337 chargée seulement après « Accepter » (bandeau BANDEAU et scriptAds dans build.mjs). Conversions : formulaire (page /merci/), clic téléphone, clic WhatsApp. Personnalisation publicitaire refusée. CSP élargie aux domaines Google dans vercel.json. Page Confidentialité à tenir à jour si la balise change.
-- Origine des demandes (21/12/2026) : après « Accepter », une arrivée avec gclid/gbraid/wbraid est notée dans sessionStorage (it-origine) ; à l'envoi, un champ caché `origine` ajoute la ligne « Origine : Google Ads » au mail (api/contact.js, seule valeur admise). La tâche de tri des mails s'en sert pour la source de la fiche client.
+- Origine des demandes (21/12/2026) : après « Accepter » (clé localStorage it-cookies-2), la fonction origine() de build.mjs note dans sessionStorage (it-origine) l'origine (mêmes noms que le CRM : Google Ads, Google naturel, Fiche Google / Maps, ChatGPT / IA, Réseaux sociaux) et la page d'arrivée. À l'envoi, champs cachés `origine` et `arrivee` → lignes « Page d'arrivée » et « Origine » du mail (valeurs contrôlées dans api/contact.js). Origine inconnue : pas de ligne. Le lien de la fiche Google doit porter ?utm_source=fiche-google. La tâche de tri des mails s'en sert pour la fiche client.
 
 ## Contenu
 - Menu (16/11/2026) : « Comparatif » renommé « Choisir son revêtement » (16/11/2026, menu, pied de page, fil d'Ariane ; adresse /nos-terrasses/ inchangée), icône point d'interrogation ; vignette Structures = vue éclatée structure-aluminium.

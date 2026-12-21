@@ -4,6 +4,8 @@
 // Variables d'environnement Vercel : BREVO_API_KEY, CONTACT_TO (destinataire), CONTACT_FROM (expéditeur vérifié dans Brevo).
 
 const CHAMPS = { nom: 120, telephone: 30, email: 160, codepostal: 10, projet: 120, souhait: 60, message: 3000 };
+// Mêmes noms que la liste des origines du CRM.
+const ORIGINES = ["Google Ads", "Google naturel", "Fiche Google / Maps", "ChatGPT / IA", "Réseaux sociaux"];
 const OBLIGATOIRES = ["nom", "telephone"]; // e-mail facultatif partout (28/10/2026)
 
 const aller = (res, chemin) => { res.statusCode = 303; res.setHeader("Location", chemin); res.setHeader("Cache-Control", "no-store"); res.end(); };
@@ -48,11 +50,12 @@ export default async function handler(req, res) {
     if (/(^|\.)instantterrasse\.com$/.test(u.hostname)) page = propre(decodeURIComponent(u.pathname), 200);
   } catch {}
 
-  // Visite venue d'une annonce Google (champ ajouté par le script du site, seulement après accord cookies). Une seule valeur admise.
-  const origine = propre(corps.origine, 20) === "Google Ads" ? "Google Ads" : "";
+  // Origine de la visite et page d'arrivée (champs ajoutés par le script du site, seulement après accord cookies). Valeurs contrôlées.
+  const origine = ORIGINES.includes(propre(corps.origine, 40)) ? propre(corps.origine, 40) : "";
+  const arrivee = /^\/[a-z0-9/_-]{0,150}$/i.test(propre(corps.arrivee, 200)) ? propre(corps.arrivee, 200) : "";
 
   const lignes = [["Nom", d.nom], ["Téléphone", d.telephone], ["E-mail", d.email || "(non renseigné)"], ["Code postal", d.codepostal],
-    ["Projet", d.projet], ["Souhait", d.souhait], ...(page ? [["Page", page]] : []), ...(origine ? [["Origine", origine]] : []), ["Message", d.message || "(aucun)"]];
+    ["Projet", d.projet], ["Souhait", d.souhait], ...(page ? [["Page", page]] : []), ...(arrivee ? [["Page d'arrivée", arrivee]] : []), ...(origine ? [["Origine", origine]] : []), ["Message", d.message || "(aucun)"]];
   try {
     const r = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",

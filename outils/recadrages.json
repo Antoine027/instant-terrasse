@@ -119,6 +119,10 @@
   "dossier": "garde-corps",
   "position": "50% 55%"
  },
+ "pergola-bioclimatique-cuisine-exterieure": {
+  "dossier": "pergolas",
+  "position": "50% 50%"
+ },
  "carport-maison-contemporaine": {
   "dossier": "pergolas",
   "position": "50% 50%"

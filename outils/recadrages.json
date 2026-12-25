@@ -119,6 +119,10 @@
   "dossier": "garde-corps",
   "position": "50% 55%"
  },
+ "store-banne-toit-terrasse": {
+  "dossier": "stores",
+  "position": "50% 50%"
+ },
  "pergola-bioclimatique-cuisine-exterieure": {
   "dossier": "pergolas",
   "position": "50% 50%"
